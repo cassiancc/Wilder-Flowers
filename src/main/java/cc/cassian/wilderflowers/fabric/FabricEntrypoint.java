@@ -43,10 +43,6 @@ public class FabricEntrypoint implements ModInitializer {
                 Component.literal("Wilder Flowers"),
                 DEFAULT_ENABLED
         );
-        WilderFlowersBlocks.getWildflowerItems().forEach((stack -> {
-            net.fabricmc.fabric.api.registry.CompostableRegistry
-			.INSTANCE.add(stack, 0.3f);
-		}));
 
         // cheery - replaced by vanilla in 1.21.5+
         //? if <1.21.5 {

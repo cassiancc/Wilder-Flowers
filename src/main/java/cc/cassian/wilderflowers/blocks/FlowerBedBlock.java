@@ -14,7 +14,7 @@ public class FlowerBedBlock
     *///?}
 
     public FlowerBedBlock(Properties properties) {
-        super(properties);
+        super(properties, 3);
     }
 
 }
