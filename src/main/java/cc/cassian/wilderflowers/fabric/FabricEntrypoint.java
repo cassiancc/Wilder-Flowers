@@ -9,7 +9,6 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -38,7 +37,7 @@ public class FabricEntrypoint implements ModInitializer {
         }));
         ResourceLoader.registerBuiltinPack
         (
-                WilderFlowers.locate("wildflowers"),
+                WilderFlowers.id("wildflowers"),
                 FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow(),
                 Component.literal("Wilder Flowers"),
                 DEFAULT_ENABLED

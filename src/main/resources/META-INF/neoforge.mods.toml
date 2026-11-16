@@ -4,8 +4,8 @@ license = "MIT"
 
 [[mods]]
 modId = "wilderflowers"
-displayName = "Wilder Flowers"
-version = "${version}"
+displayName = "${mod_name}"
+version = "${mod_version}"
 displayURL = "https://modrinth.com/mod/wilder-flowers"
 modURL = "https://modrinth.com/mod/wilder-flowers"
 issueTrackerURL = "https://github.com/cassiancc/Wilder-Flowers/issues"
@@ -20,6 +20,13 @@ Adds various wildflowers, clover patches, and flower garlands. Revel in nature's
 modId = "neoforge"
 type = "required"
 versionRange = "[21.1.181,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.wilderflowers]]
+modId = "asphodel_api"
+type = "required"
+versionRange = "[1.1.1,)"
 ordering = "NONE"
 side = "BOTH"
 

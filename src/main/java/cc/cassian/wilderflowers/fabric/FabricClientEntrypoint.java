@@ -37,17 +37,17 @@ public class FabricClientEntrypoint implements ClientModInitializer {
         //ClientTickEvents.END_CLIENT_TICK.register((FlowerGarlandEvent::tick));
         registerParticleTypes(ParticleProviderRegistry.getInstance());
         BlockColorRegistry.register(List.of(state -> -1, state -> -1, WilderFlowersClient.getColor()),
-                WilderFlowersBlocks.MOODY_WILDFLOWERS.flowerBed().get(),
-                WilderFlowersBlocks.HOPEFUL_WILDFLOWERS.flowerBed().get(),
-                WilderFlowersBlocks.CLOVERS.flowerBed().get());
+                WilderFlowersBlocks.MOODY_WILDFLOWERS.flowerBed(),
+                WilderFlowersBlocks.HOPEFUL_WILDFLOWERS.flowerBed(),
+                WilderFlowersBlocks.CLOVERS.flowerBed());
 
     }
 
     public static void registerParticleTypes(ParticleProviderRegistry event) {
-        event.register(WilderFlowersParticleTypes.CHEERY_PETAL.get(), FlowerPetalParticle.Provider::new);
-        event.register(WilderFlowersParticleTypes.PLAYFUL_PETAL.get(), FlowerPetalParticle.Provider::new);
-        event.register(WilderFlowersParticleTypes.HOPEFUL_PETAL.get(), FlowerPetalParticle.Provider::new);
-        event.register(WilderFlowersParticleTypes.MOODY_PETAL.get(), FlowerPetalParticle.Provider::new);
+        event.register(WilderFlowersParticleTypes.CHEERY_PETAL, FlowerPetalParticle.Provider::new);
+        event.register(WilderFlowersParticleTypes.PLAYFUL_PETAL, FlowerPetalParticle.Provider::new);
+        event.register(WilderFlowersParticleTypes.HOPEFUL_PETAL, FlowerPetalParticle.Provider::new);
+        event.register(WilderFlowersParticleTypes.MOODY_PETAL, FlowerPetalParticle.Provider::new);
     }
 
 }

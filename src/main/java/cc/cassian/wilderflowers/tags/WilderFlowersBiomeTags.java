@@ -36,6 +36,6 @@ public class WilderFlowersBiomeTags {
     }
 
     public static TagKey<Biome> biomeTag(String namespace, String id) {
-        return TagKey.create(Registries.BIOME, WilderFlowers.locate(namespace, id));
+        return TagKey.create(Registries.BIOME, WilderFlowers.id(namespace, id));
     }
 }

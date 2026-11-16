@@ -9,6 +9,6 @@ public class WilderFlowersEntityTypeTags {
 	public static final TagKey<EntityType<?>> GARLAND_WEARERS = entityTypeTag("garland_wearers");
 
 	private static TagKey<EntityType<?>> entityTypeTag(String name) {
-		return TagKey.create(Registries.ENTITY_TYPE, WilderFlowers.locate(name));
+		return TagKey.create(Registries.ENTITY_TYPE, WilderFlowers.id(name));
 	}
 }

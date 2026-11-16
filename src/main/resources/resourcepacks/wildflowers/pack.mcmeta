@@ -2,11 +2,11 @@
   "pack": {
     "description": "Replace vanilla flower beds with Wildflowers.",
     "min_format": 15,
-    "max_format": 88,
+    "max_format": 97,
     "supported_formats": [
       15,
-      88
+      97
     ],
-    "pack_format": 15
+    "pack_format": 97
   }
 }

@@ -3,10 +3,6 @@ package cc.cassian.wilderflowers.registry;
 import cc.cassian.wilderflowers.WilderFlowers;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 import static cc.cassian.wilderflowers.WilderFlowers.MOD_ID;
@@ -33,6 +29,6 @@ public class WilderFlowersPlacedFeatures {
     }
 
     public static ResourceKey<PlacedFeature> placedFeature(String namespace, String id) {
-        return ResourceKey.create(Registries.PLACED_FEATURE, WilderFlowers.locate(namespace, id));
+        return ResourceKey.create(Registries.PLACED_FEATURE, WilderFlowers.id(namespace, id));
     }
 }

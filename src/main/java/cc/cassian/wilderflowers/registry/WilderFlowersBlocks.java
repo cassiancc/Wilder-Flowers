@@ -1,5 +1,6 @@
 package cc.cassian.wilderflowers.registry;
 
+import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.wilderflowers.WilderFlowers;
 import cc.cassian.wilderflowers.blocks.FlowerBedBlock;
 import cc.cassian.wilderflowers.blocks.FlowerGarlandBlock;
@@ -9,7 +10,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
@@ -21,9 +21,6 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.function.Supplier;
-
-import static cc.cassian.wilderflowers.registry.CommonRegistry.registerBlock;
 
 public class WilderFlowersBlocks {
     public static ArrayList<WildflowerSupplier> WILDFLOWERS = new ArrayList<>();
@@ -43,32 +40,31 @@ public class WilderFlowersBlocks {
 
     private static WildflowerSupplier registerWildflowerBlock(String id, boolean generateGarland, boolean replaceable, Block flowerbed) {
         // Register flowerbed or use vanilla variant.
-        Supplier<Block> flowerBedBlockSupplier;
+        Block flowerBedBlockSupplier;
         if (flowerbed == null) {
-            flowerBedBlockSupplier = registerBlock(id, () -> new FlowerBedBlock(flowerBedProperties(id, replaceable)));
-            CommonRegistry.registerItem(id, () -> new BlockItem(flowerBedBlockSupplier.get(), blockItemProperties(id).compostable(ContextIntProviders.COMPOSTABLE_LOW)));
+            flowerBedBlockSupplier = WilderFlowers.REGISTRY.registerBlock(id, FlowerBedBlock::new, flowerBedProperties(replaceable));
+            WilderFlowers.REGISTRY.registerItem(id, (p) -> new BlockItem(flowerBedBlockSupplier, p), new Item.Properties()
+                    //? if >1.21.2
+                    .useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
         } else {
-            flowerBedBlockSupplier =  ()->flowerbed;
+            flowerBedBlockSupplier =  flowerbed;
         }
 
         // Register flower garland (if needed)
-        Supplier<FlowerGarlandBlock> flowerGarlandBlockSupplier;
+        FlowerGarlandBlock flowerGarlandBlockSupplier;
         if (generateGarland) {
             var garlandId = id.replace("flowers", "flower_garland");
-            flowerGarlandBlockSupplier = registerBlock(garlandId, () -> new FlowerGarlandBlock(flowerBedProperties(garlandId, replaceable)));
-            CommonRegistry.registerItem(garlandId, () -> new FlowerGarlandItem(flowerGarlandBlockSupplier.get(), blockItemProperties(garlandId)
+            flowerGarlandBlockSupplier = WilderFlowers.REGISTRY.registerBlock(garlandId, FlowerGarlandBlock::new, flowerBedProperties(replaceable));
+            WilderFlowers.REGISTRY.registerItem(garlandId, (p) -> new FlowerGarlandItem(flowerGarlandBlockSupplier, p), new Item.Properties()
                     //? if >1.21.2
-                    .equippableUnswappable(EquipmentSlot.HEAD)
-            ));
+                    .useBlockDescriptionPrefix().equippableUnswappable(EquipmentSlot.HEAD)
+            );
         } else {
             flowerGarlandBlockSupplier = null;
         }
 
         // Register flower pot.
-        Supplier<Block> flowerPotSupplier = registerBlock("potted_" + id, () -> new FlowerPotBlock(flowerBedBlockSupplier.get(), copy(Blocks.FLOWER_POT)
-                //? if >1.21.2
-                .setId(blockKey("potted_" + id))
-        ));
+        var flowerPotSupplier = WilderFlowers.REGISTRY.registerBlock("potted_" + id, (p) -> new FlowerPotBlock(flowerBedBlockSupplier, p), BlockBehaviour.Properties.ofFullCopy(Blocks.FLOWER_POT));
 
         // Return wildflower block set.
         WildflowerSupplier wildflowerSupplier = new WildflowerSupplier(id, flowerBedBlockSupplier, Optional.ofNullable(flowerGarlandBlockSupplier), flowerPotSupplier);
@@ -76,39 +72,12 @@ public class WilderFlowersBlocks {
         return wildflowerSupplier;
     }
 
-    private static BlockBehaviour.Properties copy(Block flowerPot) {
-        //? if >1.21 {
-        return BlockBehaviour.Properties.ofFullCopy(flowerPot);
-        //?} else {
-        /*return BlockBehaviour.Properties.copy(flowerPot);
-        *///?}
-    }
-
     private static WildflowerSupplier registerWildflowerBlock(String id) {
         return registerWildflowerBlock(id, true, false, null);
     }
 
-    static Item.@NotNull Properties blockItemProperties(String id) {
-        return new Item.Properties()
-                //? if >1.21.2 {
-                .useBlockDescriptionPrefix().setId(itemKey(id))
-        //?}
-        ;
-    }
-
-    static ResourceKey<Block> blockKey(String id) {
-        return ResourceKey.create(Registries.BLOCK, WilderFlowers.locate(id));
-    }
-
-    static ResourceKey<Item> itemKey(String id) {
-        return ResourceKey.create(Registries.ITEM, WilderFlowers.locate(id));
-    }
-
-    private static BlockBehaviour.Properties flowerBedProperties(String id, boolean replaceable) {
+    private static BlockBehaviour.Properties flowerBedProperties(boolean replaceable) {
         var properties = BlockBehaviour.Properties.of().sound(SoundType.PINK_PETALS)
-                //? if >1.21.2 {
-                .setId(blockKey(id))
-                //?}
                 //? if >1.21.9 {
                 .noCollision()
                 //?} else {
@@ -128,13 +97,7 @@ public class WilderFlowersBlocks {
     public static List<Item> getWildflowerItems() {
         ArrayList<Item> list = new ArrayList<>();
         WILDFLOWERS.forEach((wildflowerSupplier -> {
-            if (wildflowerSupplier.flowerBedItem().builtInRegistryHolder().key().
-                    //? if >1.21.10 || fabric {
-                    identifier()
-                    //?} else {
-                    /*location()
-                    *///?}
-                    .getNamespace().equals("wilderflowers")) {
+            if (wildflowerSupplier.flowerBedItem().asphodel$identifier().getNamespace().equals("wilderflowers")) {
                 list.add(wildflowerSupplier.flowerBedItem());
             }
             if (wildflowerSupplier.garland().isPresent())

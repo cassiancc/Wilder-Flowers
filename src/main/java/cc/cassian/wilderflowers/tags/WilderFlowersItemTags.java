@@ -9,6 +9,6 @@ public class WilderFlowersItemTags {
 	public static final TagKey<Item> FLOWER_GARLANDS = itemTag("flower_garlands");
 
 	private static TagKey<Item> itemTag(String name) {
-		return TagKey.create(Registries.ITEM, WilderFlowers.locate(name));
+		return TagKey.create(Registries.ITEM, WilderFlowers.id(name));
 	}
 }

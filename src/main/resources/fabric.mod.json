@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "wilderflowers",
-  "name": "Wilder Flowers",
-  "version": "${version}",
+  "name": "${mod_name}",
+  "version": "${mod_version}",
   "authors": [
     "cassiancc",
     "Kobber",
@@ -31,6 +31,7 @@
   ],
   "depends": {
     "fabric-api": "*",
-    "minecraft": "${minecraft}"
+    "minecraft": "${minecraft}",
+    "asphodel_api": "*"
   }
 }
