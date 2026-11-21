@@ -1,14 +1,12 @@
 package cc.cassian.wilderflowers.registry;
 
-import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.wilderflowers.WilderFlowers;
-import cc.cassian.wilderflowers.blocks.FlowerBedBlock;
+import cc.cassian.wilderflowers.blocks.FlowerPetalsBlock;
+import cc.cassian.wilderflowers.blocks.WildflowerBlock;
 import cc.cassian.wilderflowers.blocks.FlowerGarlandBlock;
 import cc.cassian.wilderflowers.items.FlowerGarlandItem;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
+import cc.cassian.wilderflowers.items.WildflowerItem;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -16,7 +14,7 @@ import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,12 +36,24 @@ public class WilderFlowersBlocks {
     public static final WildflowerSupplier CLOVERS = registerWildflowerBlock("clovers", false, true, null);
 
 
-    private static WildflowerSupplier registerWildflowerBlock(String id, boolean generateGarland, boolean replaceable, Block flowerbed) {
+    /// @param flower whether the block is a flower. Clovers do not get waterlogged variants or garlands.
+    /// @param flowerbed An optional flowerbed block to use instead of registering one directly.
+    private static WildflowerSupplier registerWildflowerBlock(String id, boolean flower, boolean replaceable, @Nullable Block flowerbed) {
+        // Register flower petals (if needed)
+        FlowerPetalsBlock flowerPetalsBlockSupplier;
+        if (flower) {
+            var garlandId = id.replace("flowers", "flower_petals");
+            flowerPetalsBlockSupplier = WilderFlowers.REGISTRY.registerBlock(garlandId, FlowerPetalsBlock::new, flowerBedProperties(replaceable));
+        } else {
+            flowerPetalsBlockSupplier = null;
+        }
+
+
         // Register flowerbed or use vanilla variant.
         Block flowerBedBlockSupplier;
         if (flowerbed == null) {
-            flowerBedBlockSupplier = WilderFlowers.REGISTRY.registerBlock(id, FlowerBedBlock::new, flowerBedProperties(replaceable));
-            WilderFlowers.REGISTRY.registerItem(id, (p) -> new BlockItem(flowerBedBlockSupplier, p), new Item.Properties()
+            flowerBedBlockSupplier = WilderFlowers.REGISTRY.registerBlock(id, WildflowerBlock::new, flowerBedProperties(replaceable));
+            WilderFlowers.REGISTRY.registerItem(id, (p) -> new WildflowerItem(flowerBedBlockSupplier, flowerPetalsBlockSupplier, p), new Item.Properties()
                     //? if >1.21.2
                     .useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
         } else {
@@ -52,7 +62,7 @@ public class WilderFlowersBlocks {
 
         // Register flower garland (if needed)
         FlowerGarlandBlock flowerGarlandBlockSupplier;
-        if (generateGarland) {
+        if (flower) {
             var garlandId = id.replace("flowers", "flower_garland");
             flowerGarlandBlockSupplier = WilderFlowers.REGISTRY.registerBlock(garlandId, FlowerGarlandBlock::new, flowerBedProperties(replaceable));
             WilderFlowers.REGISTRY.registerItem(garlandId, (p) -> new FlowerGarlandItem(flowerGarlandBlockSupplier, p), new Item.Properties()
@@ -67,7 +77,7 @@ public class WilderFlowersBlocks {
         var flowerPotSupplier = WilderFlowers.REGISTRY.registerBlock("potted_" + id, (p) -> new FlowerPotBlock(flowerBedBlockSupplier, p), BlockBehaviour.Properties.ofFullCopy(Blocks.FLOWER_POT));
 
         // Return wildflower block set.
-        WildflowerSupplier wildflowerSupplier = new WildflowerSupplier(id, flowerBedBlockSupplier, Optional.ofNullable(flowerGarlandBlockSupplier), flowerPotSupplier);
+        WildflowerSupplier wildflowerSupplier = new WildflowerSupplier(id, flowerBedBlockSupplier, Optional.ofNullable(flowerGarlandBlockSupplier), flowerPotSupplier, Optional.ofNullable(flowerPetalsBlockSupplier));
         WilderFlowersBlocks.WILDFLOWERS.add(wildflowerSupplier);
         return wildflowerSupplier;
     }

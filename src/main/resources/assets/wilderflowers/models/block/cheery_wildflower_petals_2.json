@@ -1,0 +1,28 @@
+{
+	"credit": "Edited in Blockbench by ProbablyEkho",
+	"render_type": "cutout",
+	"textures": {
+		"1": "wilderflowers:block/cheery_wildflowers",
+		"particle": "#1"
+	},
+	"elements": [
+		{
+			"from": [0, 0.99, 8],
+			"to": [8, 0.99, 13],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, -2, 5]},
+			"faces": {
+				"up": {"uv": [0, 8, 8, 13], "texture": "#1"},
+				"down": {"uv": [0, 13, 8, 8], "texture": "#1"}
+			}
+		},
+		{
+			"from": [0, 1.99, 13],
+			"to": [8, 1.99, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, -1, 8]},
+			"faces": {
+				"up": {"uv": [0, 13, 8, 16], "texture": "#1"},
+				"down": {"uv": [0, 16, 8, 13], "texture": "#1"}
+			}
+		}
+	]
+}

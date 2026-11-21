@@ -1,0 +1,62 @@
+package cc.cassian.wilderflowers.items;
+
+import cc.cassian.wilderflowers.blocks.FlowerPetalsBlock;
+import cc.cassian.wilderflowers.tags.WilderFlowersBlockTags;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
+@NullMarked
+public class WildflowerItem extends BlockItem {
+	private final FlowerPetalsBlock petals;
+
+	public WildflowerItem(Block block, FlowerPetalsBlock petals, Properties properties) {
+		super(block, properties);
+		this.petals = petals;
+	}
+
+	@Override
+	public InteractionResult useOn(final UseOnContext context) {
+		if (context.getLevel().getBlockState(context.getClickedPos()).is(WilderFlowersBlockTags.WILDFLOWERS)) {
+			return super.useOn(context);
+		}
+		return InteractionResult.PASS;
+	}
+
+	@Override
+	public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
+		BlockHitResult hitResult = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
+		BlockHitResult blockAboveResult = hitResult.withPosition(hitResult.getBlockPos().above());
+		return super.useOn(new UseOnContext(player, hand, blockAboveResult));
+	}
+
+	@Override
+	protected @Nullable BlockState getPlacementState(final BlockPlaceContext context) {
+		Block block;
+		Level level = context.getLevel();
+		BlockPos pos = context.getClickedPos();
+		if (level.getBlockState(pos.below()).getFluidState().is(FluidTags.WATER) || level.getBlockState(pos).is(WilderFlowersBlockTags.FLOWER_PETALS)) {
+			block = getPetalBlock();
+		} else {
+			block = getBlock();
+		}
+		BlockState stateForPlacement = block.getStateForPlacement(context);
+		return stateForPlacement != null && this.canPlace(context, stateForPlacement) ? stateForPlacement : null;
+	}
+
+	private FlowerPetalsBlock getPetalBlock() {
+		return this.petals;
+	}
+}

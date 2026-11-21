@@ -1,16 +1,16 @@
 package cc.cassian.wilderflowers.registry;
 
-import cc.cassian.asphodel.util.ItemLikeEntry;
 import cc.cassian.wilderflowers.blocks.FlowerGarlandBlock;
+import cc.cassian.wilderflowers.blocks.FlowerPetalsBlock;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Optional;
-import java.util.function.Supplier;
 
 public record WildflowerSupplier(String blockID, Block flowerbed,
-                                 Optional<FlowerGarlandBlock> garland, Block pottedBlock) {
+                                 Optional<FlowerGarlandBlock> garland, Block pottedBlock,
+                                 Optional<FlowerPetalsBlock> flowerPetalsBlockSupplier) {
 
     public Block flowerBed() {
         return flowerbed;

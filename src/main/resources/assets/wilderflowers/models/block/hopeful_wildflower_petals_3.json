@@ -1,0 +1,39 @@
+{
+	"format_version": "1.21.6",
+	"credit": "Edited in Blockbench by ProbablyEkho",
+	"render_type": "cutout",
+	"textures": {
+		"0": "wilderflowers:block/wildflowers_stem",
+		"1": "wilderflowers:block/hopeful_wildflowers",
+		"particle": "#1"
+	},
+	"elements": [
+		{
+			"from": [8, 0.99, 8],
+			"to": [12, 0.99, 11],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, -2, 5]},
+			"faces": {
+				"up": {"uv": [8, 8, 12, 11], "texture": "#1"},
+				"down": {"uv": [8, 11, 12, 8], "texture": "#1"}
+			}
+		},
+		{
+			"from": [12, 2.99, 8],
+			"to": [16, 2.99, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [12, 0, 5]},
+			"faces": {
+				"up": {"uv": [12, 8, 16, 12], "texture": "#1"},
+				"down": {"uv": [12, 12, 16, 8], "texture": "#1"}
+			}
+		},
+		{
+			"from": [8, 1.99, 11],
+			"to": [13, 1.99, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, -1, 8]},
+			"faces": {
+				"up": {"uv": [8, 11, 13, 16], "texture": "#1"},
+				"down": {"uv": [8, 16, 13, 11], "texture": "#1"}
+			}
+		}
+	]
+}
