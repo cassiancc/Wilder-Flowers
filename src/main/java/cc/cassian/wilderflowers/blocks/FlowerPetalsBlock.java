@@ -1,12 +1,14 @@
 package cc.cassian.wilderflowers.blocks;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -17,12 +19,16 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.NullMarked;
 
+import java.util.function.Supplier;
+
 @NullMarked
 public class FlowerPetalsBlock extends WildflowerBlock {
 	private static final VoxelShape SHAPE = Block.column(14, 0, 1.5);
+	private final Supplier<Item> itemReference;
 
-	public FlowerPetalsBlock(Properties properties) {
+	public FlowerPetalsBlock(Properties properties, Supplier<Item> itemReference) {
 		super(properties);
+		this.itemReference = itemReference;
 	}
 
 	@Override
@@ -36,6 +42,11 @@ public class FlowerPetalsBlock extends WildflowerBlock {
 	@Override
 	public VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
 		return SHAPE;
+	}
+
+	@Override
+	public Item asItem() {
+		return itemReference.get();
 	}
 
 	@Override

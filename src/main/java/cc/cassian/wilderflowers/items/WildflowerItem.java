@@ -20,16 +20,16 @@ import org.jspecify.annotations.Nullable;
 
 @NullMarked
 public class WildflowerItem extends BlockItem {
-	private final FlowerPetalsBlock petals;
+	private final @Nullable FlowerPetalsBlock petals;
 
-	public WildflowerItem(Block block, FlowerPetalsBlock petals, Properties properties) {
+	public WildflowerItem(Block block, @Nullable FlowerPetalsBlock petals, Properties properties) {
 		super(block, properties);
 		this.petals = petals;
 	}
 
 	@Override
 	public InteractionResult useOn(final UseOnContext context) {
-		if (context.getLevel().getBlockState(context.getClickedPos()).is(WilderFlowersBlockTags.WILDFLOWERS)) {
+		if (context.getLevel().getBlockState(context.getClickedPos()).is(WilderFlowersBlockTags.WILDFLOWERS) || context.getLevel().getBlockState(context.getClickedPos()).is(WilderFlowersBlockTags.FLOWER_PETALS)) {
 			return super.useOn(context);
 		}
 		return InteractionResult.PASS;
@@ -47,7 +47,8 @@ public class WildflowerItem extends BlockItem {
 		Block block;
 		Level level = context.getLevel();
 		BlockPos pos = context.getClickedPos();
-		if (level.getBlockState(pos.below()).getFluidState().is(FluidTags.WATER) || level.getBlockState(pos).is(WilderFlowersBlockTags.FLOWER_PETALS)) {
+		BlockState state = level.getBlockState(pos.below());
+		if (getPetalBlock() != null && (state.getFluidState().is(FluidTags.WATER) || state.is(WilderFlowersBlockTags.FLOWER_PETALS))) {
 			block = getPetalBlock();
 		} else {
 			block = getBlock();
@@ -56,7 +57,7 @@ public class WildflowerItem extends BlockItem {
 		return stateForPlacement != null && this.canPlace(context, stateForPlacement) ? stateForPlacement : null;
 	}
 
-	private FlowerPetalsBlock getPetalBlock() {
+	private @Nullable FlowerPetalsBlock getPetalBlock() {
 		return this.petals;
 	}
 }

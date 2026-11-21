@@ -6,6 +6,7 @@ import cc.cassian.wilderflowers.blocks.WildflowerBlock;
 import cc.cassian.wilderflowers.blocks.FlowerGarlandBlock;
 import cc.cassian.wilderflowers.items.FlowerGarlandItem;
 import cc.cassian.wilderflowers.items.WildflowerItem;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -19,6 +20,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 public class WilderFlowersBlocks {
     public static ArrayList<WildflowerSupplier> WILDFLOWERS = new ArrayList<>();
@@ -42,8 +44,14 @@ public class WilderFlowersBlocks {
         // Register flower petals (if needed)
         FlowerPetalsBlock flowerPetalsBlockSupplier;
         if (flower) {
-            var garlandId = id.replace("flowers", "flower_petals");
-            flowerPetalsBlockSupplier = WilderFlowers.REGISTRY.registerBlock(garlandId, FlowerPetalsBlock::new, flowerBedProperties(replaceable));
+            var petalId = id.replace("flowers", "flower_petals");
+            Supplier<Item> itemSupplier;
+            if (flowerbed == null) {
+                itemSupplier = ()->BuiltInRegistries.ITEM.getValue(WilderFlowers.id(id));
+            } else {
+                itemSupplier = flowerbed::asItem;
+            }
+            flowerPetalsBlockSupplier = WilderFlowers.REGISTRY.registerBlock(petalId, properties -> new FlowerPetalsBlock(properties, itemSupplier), flowerBedProperties(replaceable));
         } else {
             flowerPetalsBlockSupplier = null;
         }
