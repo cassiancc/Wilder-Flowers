@@ -1,22 +1,29 @@
 package cc.cassian.wilderflowers.events;
 
 import cc.cassian.wilderflowers.WilderFlowers;
+import cc.cassian.wilderflowers.items.WildflowerItem;
 import cc.cassian.wilderflowers.registry.WilderFlowersBlocks;
 import cc.cassian.wilderflowers.tags.WilderFlowersBiomeTags;
 import cc.cassian.wilderflowers.tags.WilderFlowersEntityTypeTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.biome.Biome;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import static cc.cassian.wilderflowers.tags.WilderFlowersEntityTypeTags.GARLAND_WEARERS;
 
+@NullMarked
 public class CommonEvents {
 
 	public static void onEntityJoinWorld(Entity entity) {
@@ -61,5 +68,14 @@ public class CommonEvents {
 
 		ItemStack stack = roulette.get(random.nextInt(roulette.size()));
 		mob.setItemSlot(EquipmentSlot.HEAD, stack);
+	}
+
+	public static @Nullable InteractionResult placeVanillaWildflower(UseOnContext context) {
+		ItemStack itemInHand = context.getItemInHand();
+		if (itemInHand.is(Items.PINK_PETALS) || itemInHand.is(Items.WILDFLOWERS)) {
+			if (WildflowerItem.canPlaceWildflower(context)) return null;
+			return InteractionResult.PASS;
+		}
+		return null;
 	}
 }

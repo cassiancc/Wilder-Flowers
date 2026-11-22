@@ -29,6 +29,7 @@ import static cc.cassian.wilderflowers.WilderFlowers.MOD_ID;
 import static net.fabricmc.fabric.api.resource.v1.pack.PackActivationType.DEFAULT_ENABLED;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jspecify.annotations.Nullable;
 
 public class FabricEntrypoint implements ModInitializer {
 
@@ -73,14 +74,7 @@ public class FabricEntrypoint implements ModInitializer {
         ServerEntityEvents.ENTITY_LOAD.register((entity, serverLevel) -> {
             CommonEvents.onEntityJoinWorld(entity);
         });
-        ItemEvents.USE_ON.register((context) -> {
-            ItemStack itemInHand = context.getItemInHand();
-            if (itemInHand.is(Items.PINK_PETALS) || itemInHand.is(Items.WILDFLOWERS)) {
-                if (WildflowerItem.canPlaceWildflower(context)) return null;
-				return InteractionResult.PASS;
-			}
-            return null;
-        });
+        ItemEvents.USE_ON.register(CommonEvents::placeVanillaWildflower);
     }
 
     static void addFeature(TagKey<Biome> biomeTagKey, ResourceKey<PlacedFeature> placedFeatureResourceKey) {

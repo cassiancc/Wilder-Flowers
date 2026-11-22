@@ -24,6 +24,7 @@ import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 import static cc.cassian.wilderflowers.WilderFlowers.MOD_ID;
@@ -58,8 +59,16 @@ public class NeoForgeEntrypoint {
     }
 
     @SubscribeEvent
+    static void register(UseItemOnBlockEvent event) {
+        var result = CommonEvents.placeVanillaWildflower(event.getUseOnContext());
+        if (result != null) {
+            event.cancelWithResult(result);
+        }
+    }
+
+    @SubscribeEvent
     static void addResourcePack(AddPackFindersEvent event) {
-        event.addPackFinders(WilderFlowers.locate("resourcepacks/wildflowers"), PackType.CLIENT_RESOURCES, Component.literal("Wilder Flowers"), PackSource.BUILT_IN, true, Pack.Position.TOP);
+        event.addPackFinders(WilderFlowers.id("resourcepacks/wildflowers"), PackType.CLIENT_RESOURCES, Component.literal("Wilder Flowers"), PackSource.BUILT_IN, true, Pack.Position.TOP);
     }
 
     @SubscribeEvent

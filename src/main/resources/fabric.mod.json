@@ -35,6 +35,6 @@
   "depends": {
     "fabric-api": "*",
     "minecraft": "${minecraft}",
-    "asphodel_api": "*"
+    "asphodel_api": ">=1.3.1"
   }
 }

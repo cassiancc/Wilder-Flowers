@@ -26,15 +26,15 @@ import static cc.cassian.wilderflowers.WilderFlowers.MOD_ID;
 public class NeoForgeClientEntrypoint {
     @SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.BlockTintSources event){
-        event.register(List.of(state -> -1, state -> -1,WilderFlowersClient.getColor()), WilderFlowersBlocks.MOODY_WILDFLOWERS.flowerBed().get(), WilderFlowersBlocks.CHEERY_WILDFLOWERS.flowerBed().get(), WilderFlowersBlocks.HOPEFUL_WILDFLOWERS.flowerBed().get(), WilderFlowersBlocks.PLAYFUL_WILDFLOWERS.flowerBed().get(), WilderFlowersBlocks.CLOVERS.flowerBed().get());
+        event.register(List.of(state -> -1, state -> -1,WilderFlowersClient.getColor()), WilderFlowersBlocks.MOODY_WILDFLOWERS.flowerBed(), WilderFlowersBlocks.CHEERY_WILDFLOWERS.flowerBed(), WilderFlowersBlocks.HOPEFUL_WILDFLOWERS.flowerBed(), WilderFlowersBlocks.PLAYFUL_WILDFLOWERS.flowerBed(), WilderFlowersBlocks.CLOVERS.flowerBed());
     }
 
     @SubscribeEvent
     public static void registerParticleTypes(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(WilderFlowersParticleTypes.CHEERY_PETAL.get(), FlowerPetalParticle.Provider::new);
-        event.registerSpriteSet(WilderFlowersParticleTypes.PLAYFUL_PETAL.get(), FlowerPetalParticle.Provider::new);
-        event.registerSpriteSet(WilderFlowersParticleTypes.HOPEFUL_PETAL.get(), FlowerPetalParticle.Provider::new);
-        event.registerSpriteSet(WilderFlowersParticleTypes.MOODY_PETAL.get(), FlowerPetalParticle.Provider::new);
+        event.registerSpriteSet(WilderFlowersParticleTypes.CHEERY_PETAL, FlowerPetalParticle.Provider::new);
+        event.registerSpriteSet(WilderFlowersParticleTypes.PLAYFUL_PETAL, FlowerPetalParticle.Provider::new);
+        event.registerSpriteSet(WilderFlowersParticleTypes.HOPEFUL_PETAL, FlowerPetalParticle.Provider::new);
+        event.registerSpriteSet(WilderFlowersParticleTypes.MOODY_PETAL, FlowerPetalParticle.Provider::new);
     }
 
     //? if <1.21.2 {

@@ -1,19 +1,18 @@
 package cc.cassian.wilderflowers.registry;
 
-//? if fabric
 import cc.cassian.wilderflowers.WilderFlowers;
+//? fabric {
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
+//?}
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 
-import java.util.function.Supplier;
-
 public class WilderFlowersParticleTypes {
 
-    public static final SimpleParticleType CHEERY_PETAL;
-    public static final SimpleParticleType PLAYFUL_PETAL;
-    public static final SimpleParticleType HOPEFUL_PETAL;
-    public static final SimpleParticleType MOODY_PETAL;
+    public static final SimpleParticleType CHEERY_PETAL = registerSimpleParticleType(true, "cheery_petal");
+    public static final SimpleParticleType PLAYFUL_PETAL = registerSimpleParticleType(true, "playful_petal");
+    public static final SimpleParticleType HOPEFUL_PETAL = registerSimpleParticleType(true, "hopeful_petal");
+    public static final SimpleParticleType MOODY_PETAL = registerSimpleParticleType(true, "moody_petal");
 
     private static SimpleParticleType registerSimpleParticleType(boolean alwaysShow, String name) {
         return WilderFlowers.REGISTRY.register(name,
@@ -26,14 +25,7 @@ public class WilderFlowersParticleTypes {
         );
     }
 
-    static {
-        CHEERY_PETAL = registerSimpleParticleType(true, "cheery_petal");
-        PLAYFUL_PETAL = registerSimpleParticleType(true, "playful_petal");
-        HOPEFUL_PETAL = registerSimpleParticleType(true, "hopeful_petal");
-        MOODY_PETAL = registerSimpleParticleType(true, "moody_petal");
-    }
-
-    public static void touch() {
+	public static void touch() {
 
     }
 }

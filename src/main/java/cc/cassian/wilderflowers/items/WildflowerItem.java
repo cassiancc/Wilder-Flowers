@@ -31,6 +31,7 @@ public class WildflowerItem extends BlockItem {
 		return InteractionResult.PASS;
 	}
 
+	/// Whether a segment can be added to an existing wildflower.
 	public static boolean canPlaceWildflower(UseOnContext context) {
 		return context.getLevel().getBlockState(context.getClickedPos()).is(WilderFlowersBlockTags.WILDFLOWERS) || context.getLevel().getBlockState(context.getClickedPos()).is(WilderFlowersBlockTags.FLOWER_PETALS);
 	}

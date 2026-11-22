@@ -10,7 +10,7 @@ import java.util.Optional;
 
 public record WildflowerSupplier(String blockID, Block flowerBed,
                                  Optional<FlowerGarlandBlock> garland, Block pottedBlock,
-                                 Optional<FlowerPetalsBlock> petals) {
+                                 Optional<FlowerPetalsBlock> petals, boolean flower) {
 
     public BlockState defaultBlockState() {
         return flowerBed.defaultBlockState();

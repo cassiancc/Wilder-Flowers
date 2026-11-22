@@ -171,6 +171,12 @@ repositories {
     mavenLocal()
 }
 
+val asphodelApiMcVersion = if (mcVersion == "26.4") {
+    "26.4-snapshot-10"
+} else {
+    property("deps.minecraft")
+}
+
 dependencies {
     minecraft("com.mojang:minecraft:${property("deps.minecraft")}")
     if (!unobfuscated) {
@@ -186,23 +192,13 @@ dependencies {
         modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
     } else {
         forgeUserdev("net.neoforged:neoforge:${property("deps.neoforge")}:userdev")
+        neoForgeInterfaceInjections("cc.cassian.asphodel:asphodel-api-${loader}:${property("deps.asphodel_api")}+$asphodelApiMcVersion"){
+            exclude("net.fabricmc")
+        }
     }
 
     // Configs
-    if (fabric || !hasProperty("deps.mcqoy")) {
-        implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    } else {
-        compileOnly("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    }
-    include("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-
-    // McQoy
-    if (hasProperty("deps.mcqoy")) {
-        modLocalRuntime("dev.isxander:yet-another-config-lib:${property("deps.yacl")}-${loader}") {
-            if (!fabric) isTransitive = false
-        }
-        modLocalRuntime("maven.modrinth:mcqoy:${property("deps.mcqoy")}")
-    }
+    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
 
     if (hasProperty("deps.modmenu")) {
         modLocalRuntime("com.terraformersmc:modmenu:${property("deps.modmenu")}") {
@@ -220,16 +216,7 @@ dependencies {
         modLocalRuntime("dev.emi:emi-fabric:${property("deps.emi")}")
     }
 
-    val asphodelApiMcVersion = if (mcVersion == "26.4") {
-        "26.4-snapshot-8"
-    } else {
-        property("deps.minecraft")
-    }
-
     modImplementation("cc.cassian.asphodel:asphodel-api-${loader}:${property("deps.asphodel_api")}+$asphodelApiMcVersion"){
-        exclude("net.fabricmc")
-    }
-    include("cc.cassian.asphodel:asphodel-api-${loader}:${property("deps.asphodel_api")}+$asphodelApiMcVersion"){
         exclude("net.fabricmc")
     }
 
@@ -306,7 +293,6 @@ publishMods {
         if (fabric)
             requires("fabric-api")
         requires("asphodel-api")
-        optional("mcqoy")
         if (hasProperty("deps.rrv")){
             optional("rrv")
         }
@@ -326,7 +312,10 @@ publishMods {
         if (fabric)
             requires("fabric-api")
         requires("asphodel-api")
-        clientRequired=true
-        serverRequired=true
+        if (hasProperty("deps.rrv")){
+            optional("rrv")
+        }
+        client=true
+        server=true
     }
 }

@@ -86,7 +86,7 @@ public class WilderFlowersBlocks {
         var flowerPotSupplier = WilderFlowers.REGISTRY.registerBlock("potted_" + id, (p) -> new FlowerPotBlock(flowerBedBlockSupplier, p), BlockBehaviour.Properties.ofFullCopy(Blocks.FLOWER_POT));
 
         // Return wildflower block set.
-        WildflowerSupplier wildflowerSupplier = new WildflowerSupplier(id, flowerBedBlockSupplier, Optional.ofNullable(flowerGarlandBlockSupplier), flowerPotSupplier, Optional.ofNullable(flowerPetalsBlockSupplier));
+        WildflowerSupplier wildflowerSupplier = new WildflowerSupplier(id, flowerBedBlockSupplier, Optional.ofNullable(flowerGarlandBlockSupplier), flowerPotSupplier, Optional.ofNullable(flowerPetalsBlockSupplier), flower);
         WilderFlowersBlocks.WILDFLOWERS.add(wildflowerSupplier);
         return wildflowerSupplier;
     }

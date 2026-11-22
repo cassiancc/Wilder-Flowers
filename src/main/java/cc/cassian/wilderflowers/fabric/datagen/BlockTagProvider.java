@@ -1,3 +1,4 @@
+//? fabric {
 package cc.cassian.wilderflowers.fabric.datagen;
 
 import cc.cassian.asphodel.fabric.datagen.MultiversionedBlockTagsProvider;
@@ -21,3 +22,4 @@ public class BlockTagProvider extends MultiversionedBlockTagsProvider {
 		tagBuilder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(WilderFlowersBlocks.CLOVERS.flowerBed()).addOptionalTag(WilderFlowersBlockTags.WILDFLOWERS).addOptionalTag(WilderFlowersBlockTags.FLOWER_PETALS);
 	}
 }
+//?}

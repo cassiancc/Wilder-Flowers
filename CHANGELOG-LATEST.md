@@ -1,6 +1,8 @@
 ### Added
-- Support for Tiny Flowers.
-- Support for NeoForge 26.2.
+- Flower Petal blocks, obtained by placing wildflowers on water.
+
+### Changed
+- Now requires Asphodel API.
 
 ### Fixed
-- Cheery Wildflowers tinting.
+- Incorrectly formatted loot tables.

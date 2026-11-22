@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "wilderflowers:hopeful_wildflower_garland"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

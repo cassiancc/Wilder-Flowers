@@ -15,6 +15,7 @@ import static cc.cassian.wilderflowers.tags.WilderFlowersItemTags.FLOWER_GARLAND
 
 @Mixin(Mob.class)
 public class MobMixin {
+	//? fabric {
 	@Inject(method = "setTarget", at = @At(value = "HEAD"), cancellable = true)
 	private void mixin(LivingEntity target, CallbackInfo ci) {
 		LivingEntity living = (LivingEntity)(Object)this;
@@ -43,4 +44,5 @@ public class MobMixin {
 			ci.cancel();
 		}
 	}
+	//?}
 }
