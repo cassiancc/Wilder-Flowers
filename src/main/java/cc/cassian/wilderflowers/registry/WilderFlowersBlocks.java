@@ -126,9 +126,13 @@ public class WilderFlowersBlocks {
             return PLAYFUL_WILDFLOWERS.petals().orElseThrow();
         else if (item.equals(Items.WILDFLOWERS))
             return CHEERY_WILDFLOWERS.petals().orElseThrow();
-        else if (item instanceof  WildflowerItem wildflowerItem) {
+        else if (item instanceof WildflowerItem wildflowerItem) {
             return wildflowerItem.getPetals();
         }
         return null;
+    }
+
+    public static @Nullable Block getPetals(Block block) {
+        return getPetals(block.asItem());
     }
 }

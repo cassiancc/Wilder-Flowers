@@ -1,9 +1,11 @@
 package cc.cassian.wilderflowers.events;
 
+import cc.cassian.asphodel.tags.CommonItemTags;
 import cc.cassian.wilderflowers.WilderFlowers;
 import cc.cassian.wilderflowers.items.WildflowerItem;
 import cc.cassian.wilderflowers.registry.WilderFlowersBlocks;
 import cc.cassian.wilderflowers.tags.WilderFlowersBiomeTags;
+import cc.cassian.wilderflowers.tags.WilderFlowersBlockTags;
 import cc.cassian.wilderflowers.tags.WilderFlowersEntityTypeTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -15,6 +17,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -75,6 +79,15 @@ public class CommonEvents {
 		if (itemInHand.is(Items.PINK_PETALS) || itemInHand.is(Items.WILDFLOWERS)) {
 			if (WildflowerItem.canPlaceWildflower(context)) return null;
 			return InteractionResult.PASS;
+		}
+		if (itemInHand.is(CommonItemTags.SHEAR_TOOLS)) {
+			BlockState state = context.getLevel().getBlockState(context.getClickedPos());
+			Block petals = WilderFlowersBlocks.getPetals(state.getBlock());
+			if (petals != null && state.is(WilderFlowersBlockTags.WILDFLOWERS)) {
+				context.getLevel().setBlockAndUpdate(context.getClickedPos(), petals.withPropertiesOf(state));
+				itemInHand.hurtAndBreak(1, context.getPlayer(), context.getHand());
+				return InteractionResult.SUCCESS;
+			}
 		}
 		return null;
 	}
