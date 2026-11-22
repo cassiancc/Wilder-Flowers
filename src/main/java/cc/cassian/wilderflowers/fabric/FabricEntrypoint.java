@@ -18,8 +18,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.GenerationStep;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import static cc.cassian.wilderflowers.WilderFlowers.MOD_ID;
 import static net.fabricmc.fabric.api.resource.v1.pack.PackActivationType.DEFAULT_ENABLED;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.minecraft.world.phys.BlockHitResult;
 
 public class FabricEntrypoint implements ModInitializer {
 
@@ -70,6 +72,14 @@ public class FabricEntrypoint implements ModInitializer {
 
         ServerEntityEvents.ENTITY_LOAD.register((entity, serverLevel) -> {
             CommonEvents.onEntityJoinWorld(entity);
+        });
+        ItemEvents.USE_ON.register((context) -> {
+            ItemStack itemInHand = context.getItemInHand();
+            if (itemInHand.is(Items.PINK_PETALS) || itemInHand.is(Items.WILDFLOWERS)) {
+                if (WildflowerItem.canPlaceWildflower(context)) return null;
+				return InteractionResult.PASS;
+			}
+            return null;
         });
     }
 

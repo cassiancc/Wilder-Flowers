@@ -15,6 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -29,17 +30,25 @@ public class WildflowerItem extends BlockItem {
 
 	@Override
 	public InteractionResult useOn(final UseOnContext context) {
-		if (context.getLevel().getBlockState(context.getClickedPos()).is(WilderFlowersBlockTags.WILDFLOWERS) || context.getLevel().getBlockState(context.getClickedPos()).is(WilderFlowersBlockTags.FLOWER_PETALS)) {
+		if (canPlaceWildflower(context)) {
 			return super.useOn(context);
 		}
 		return InteractionResult.PASS;
 	}
 
+	public static boolean canPlaceWildflower(UseOnContext context) {
+		return context.getLevel().getBlockState(context.getClickedPos()).is(WilderFlowersBlockTags.WILDFLOWERS) || context.getLevel().getBlockState(context.getClickedPos()).is(WilderFlowersBlockTags.FLOWER_PETALS);
+	}
+
 	@Override
 	public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
-		BlockHitResult hitResult = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
-		BlockHitResult blockAboveResult = hitResult.withPosition(hitResult.getBlockPos().above());
+		BlockHitResult blockAboveResult = getBlockHitResult(level, player);
 		return super.useOn(new UseOnContext(player, hand, blockAboveResult));
+	}
+
+	public static BlockHitResult getBlockHitResult(Level level, Player player) {
+		BlockHitResult hitResult = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
+		return hitResult.withPosition(hitResult.getBlockPos().above());
 	}
 
 	@Override
