@@ -1,8 +1,9 @@
 package cc.cassian.wilderflowers.events;
 
-import cc.cassian.wilderflowers.items.FlowerGarlandItem;
+import cc.cassian.wilderflowers.WilderFlowers;
 import cc.cassian.wilderflowers.registry.WilderFlowersBlocks;
 import cc.cassian.wilderflowers.registry.WilderFlowersParticleTypes;
+import cc.cassian.wilderflowers.tags.WilderFlowersItemTags;
 import net.minecraft.client.Minecraft;
 //? if >1.21.2 {
 import net.minecraft.server.level.ParticleStatus;
@@ -38,9 +39,10 @@ public class FlowerGarlandEvent {
         var player = mc.player;
         if (status == ParticleStatus.MINIMAL) return;
         if (player == null) return;
+        if (!WilderFlowers.CONFIG.garlandParticles) return;
 
-        Item headItem = player.getItemBySlot(EquipmentSlot.HEAD).getItem();
-        if (headItem instanceof FlowerGarlandItem && player.onGround()) {
+        var headItem = player.getItemBySlot(EquipmentSlot.HEAD);
+        if (headItem.is(WilderFlowersItemTags.FLOWER_GARLANDS) && player.onGround()) {
             UUID playerId = player.getUUID();
             Vec3 playerPos = player.position();
 
@@ -54,7 +56,7 @@ public class FlowerGarlandEvent {
 
             if (distance > STEP_LENGTH && player.getRandom().nextFloat() <= (player.isSprinting() ? PARTICLE_CHANCE_SPRINTING : PARTICLE_CHANCE) ) {
                 Vec3 movement = player.getDeltaMovement().normalize().reverse();
-                SimpleParticleType particle = PARTICLES.get(headItem);
+                SimpleParticleType particle = PARTICLES.get(headItem.getItem());
 
                 if (particle != null) {
                     int particleCount = player.getRandom().nextFloat() <= TWO_PARTICLE_CHANCE ? 1 : 2;

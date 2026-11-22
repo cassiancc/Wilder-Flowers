@@ -7,6 +7,8 @@ import folk.sisby.kaleido.lib.quiltconfig.api.annotations.DisplayName;
 import folk.sisby.kaleido.lib.quiltconfig.api.values.TrackedValue;
 
 public class ModConfig extends WrappedConfig {
+	@Comment("Whether garlands will emit particles when worn.")
+	public boolean garlandParticles = true;
 	@Comment("Chance of mobs in garland_wearers spawning with flower garlands")
 	@DisplayName("Base garland chance")
 	public Double garlandChance = 0.05;

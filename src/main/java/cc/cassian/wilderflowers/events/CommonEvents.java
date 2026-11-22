@@ -19,6 +19,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -81,10 +82,12 @@ public class CommonEvents {
 			return InteractionResult.PASS;
 		}
 		if (itemInHand.is(CommonItemTags.SHEAR_TOOLS)) {
-			BlockState state = context.getLevel().getBlockState(context.getClickedPos());
+			BlockPos pos = context.getClickedPos();
+			BlockState state = context.getLevel().getBlockState(pos);
 			Block petals = WilderFlowersBlocks.getPetals(state.getBlock());
 			if (petals != null && state.is(WilderFlowersBlockTags.WILDFLOWERS)) {
-				context.getLevel().setBlockAndUpdate(context.getClickedPos(), petals.withPropertiesOf(state));
+				context.getLevel().setBlockAndUpdate(pos, petals.withPropertiesOf(state));
+				context.getLevel().gameEvent(context.getPlayer(), GameEvent.SHEAR, pos);
 				itemInHand.hurtAndBreak(1, context.getPlayer(), context.getHand());
 				return InteractionResult.SUCCESS;
 			}

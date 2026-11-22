@@ -23,25 +23,11 @@ import java.util.function.Supplier;
 
 @NullMarked
 public class FlowerPetalsBlock extends WildflowerBlock {
-	private static final VoxelShape SHAPE = Block.column(14, 0, 1.5);
 	private final Supplier<Item> itemReference;
 
 	public FlowerPetalsBlock(Properties properties, Supplier<Item> itemReference) {
 		super(properties);
 		this.itemReference = itemReference;
-	}
-
-	@Override
-	protected void entityInside(final BlockState state, final Level level, final BlockPos pos, final Entity entity, final InsideBlockEffectApplier effectApplier, final boolean isPrecise) {
-		super.entityInside(state, level, pos, entity, effectApplier, isPrecise);
-		if (level instanceof ServerLevel && entity instanceof AbstractBoat) {
-			level.destroyBlock(pos.immutable(), true, entity);
-		}
-	}
-
-	@Override
-	public VoxelShape getShape(final BlockState state, final BlockGetter level, final BlockPos pos, final CollisionContext context) {
-		return SHAPE;
 	}
 
 	@Override

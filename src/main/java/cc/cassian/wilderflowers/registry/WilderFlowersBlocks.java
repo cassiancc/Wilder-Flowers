@@ -4,10 +4,10 @@ import cc.cassian.wilderflowers.WilderFlowers;
 import cc.cassian.wilderflowers.blocks.FlowerPetalsBlock;
 import cc.cassian.wilderflowers.blocks.WildflowerBlock;
 import cc.cassian.wilderflowers.blocks.FlowerGarlandBlock;
-import cc.cassian.wilderflowers.items.FlowerGarlandItem;
 import cc.cassian.wilderflowers.items.WildflowerItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -63,7 +63,9 @@ public class WilderFlowersBlocks {
         Block flowerBedBlockSupplier;
         if (flowerbed == null) {
             flowerBedBlockSupplier = WilderFlowers.REGISTRY.registerBlock(id, WildflowerBlock::new, flowerBedProperties(replaceable));
-            WilderFlowers.REGISTRY.registerItem(id, (p) -> new WildflowerItem(flowerBedBlockSupplier, flowerPetalsBlockSupplier, p), new Item.Properties().useBlockDescriptionPrefix()
+            WilderFlowers.REGISTRY.registerItem(id, (p) -> new WildflowerItem(flowerBedBlockSupplier, flowerPetalsBlockSupplier, p), new Item.Properties()
+                    //? if >=1.21.2
+                    .useBlockDescriptionPrefix()
                     //? if >=26.3
                     .compostable(ContextIntProviders.COMPOSTABLE_LOW)
             );
@@ -76,7 +78,7 @@ public class WilderFlowersBlocks {
         if (flower) {
             var garlandId = id.replace("flowers", "flower_garland");
             flowerGarlandBlockSupplier = WilderFlowers.REGISTRY.registerBlock(garlandId, FlowerGarlandBlock::new, flowerBedProperties(replaceable));
-            WilderFlowers.REGISTRY.registerItem(garlandId, (p) -> new FlowerGarlandItem(flowerGarlandBlockSupplier, p), new Item.Properties()
+            WilderFlowers.REGISTRY.registerItem(garlandId, (p) -> new BlockItem(flowerGarlandBlockSupplier, p), new Item.Properties()
                     //? if >1.21.2
                     .useBlockDescriptionPrefix().equippableUnswappable(EquipmentSlot.HEAD)
             );

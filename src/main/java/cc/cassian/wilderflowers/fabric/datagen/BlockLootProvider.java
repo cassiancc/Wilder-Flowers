@@ -1,6 +1,7 @@
 //? fabric {
 package cc.cassian.wilderflowers.fabric.datagen;
 
+import cc.cassian.wilderflowers.blocks.FlowerPetalsBlock;
 import cc.cassian.wilderflowers.registry.WilderFlowersBlocks;
 import cc.cassian.wilderflowers.registry.WildflowerSupplier;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
@@ -20,8 +21,11 @@ public class BlockLootProvider extends FabricBlockLootSubProvider {
 	@Override
 	public void generate() {
 		for (WildflowerSupplier wildflower : WilderFlowersBlocks.WILDFLOWERS) {
-			if (!isVanilla(wildflower) && wildflower.flower()) {
-				this.add(wildflower.flowerBed(), this.createSegmentedBlockDrops(wildflower.flowerBed()));
+			if (wildflower.flower()) {
+				if (!isVanilla(wildflower))
+					this.add(wildflower.flowerBed(), this.createSegmentedBlockDrops(wildflower.flowerBed()));
+				FlowerPetalsBlock petals = wildflower.petals().orElseThrow();
+				this.add(petals, this.createSegmentedBlockDrops(petals));
 			}
 			dropPottedContents(wildflower.pottedBlock());
 			wildflower.garland().ifPresent(this::dropSelf);
