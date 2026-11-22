@@ -1,0 +1,13 @@
+{
+  "values": [
+    "wilderflowers:clovers",
+    {
+      "id": "#wilderflowers:wildflowers",
+      "required": false
+    },
+    {
+      "id": "#wilderflowers:flower_petals",
+      "required": false
+    }
+  ]
+}

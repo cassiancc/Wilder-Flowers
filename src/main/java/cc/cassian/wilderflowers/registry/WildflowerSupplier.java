@@ -8,16 +8,12 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Optional;
 
-public record WildflowerSupplier(String blockID, Block flowerbed,
+public record WildflowerSupplier(String blockID, Block flowerBed,
                                  Optional<FlowerGarlandBlock> garland, Block pottedBlock,
                                  Optional<FlowerPetalsBlock> petals) {
 
-    public Block flowerBed() {
-        return flowerbed;
-    }
-
     public BlockState defaultBlockState() {
-        return flowerbed.defaultBlockState();
+        return flowerBed.defaultBlockState();
     }
 
     public String getID() {
@@ -29,7 +25,7 @@ public record WildflowerSupplier(String blockID, Block flowerbed,
     }
 
     public Item flowerBedItem() {
-        return flowerbed.asItem();
+        return flowerBed.asItem();
     }
 
     public Item garlandItem() {

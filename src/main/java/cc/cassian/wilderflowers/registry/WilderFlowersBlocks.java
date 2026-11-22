@@ -9,6 +9,7 @@ import cc.cassian.wilderflowers.items.WildflowerItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
@@ -95,13 +96,9 @@ public class WilderFlowersBlocks {
     }
 
     private static BlockBehaviour.Properties flowerBedProperties(boolean replaceable) {
-        var properties = BlockBehaviour.Properties.of().sound(SoundType.PINK_PETALS)
-                //? if >1.21.9 {
-                .noCollision()
-                //?} else {
-                /*.noCollission()
-                *///?}
-                ;
+        //~ if >1.21.9 'noCollission'-> 'noCollision' {
+        var properties = BlockBehaviour.Properties.of().sound(SoundType.PINK_PETALS).noCollision();
+        //~}
         if (replaceable) {
             properties = properties.replaceable();
         }
@@ -122,6 +119,16 @@ public class WilderFlowersBlocks {
                 list.add(wildflowerSupplier.garlandItem());
         }));
         return list.reversed();
+    }
 
+    public static @Nullable Block getPetals(Item item) {
+        if (item.equals(Items.PINK_PETALS))
+            return PLAYFUL_WILDFLOWERS.petals().orElseThrow();
+        else if (item.equals(Items.WILDFLOWERS))
+            return CHEERY_WILDFLOWERS.petals().orElseThrow();
+        else if (item instanceof  WildflowerItem wildflowerItem) {
+            return wildflowerItem.getPetals();
+        }
+        return null;
     }
 }

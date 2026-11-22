@@ -24,6 +24,9 @@
     ],
     "client": [
       "cc.cassian.wilderflowers.fabric.FabricClientEntrypoint"
+    ],
+    "fabric-datagen": [
+      "cc.cassian.wilderflowers.fabric.datagen.DataGenerator"
     ]
   },
   "mixins": [

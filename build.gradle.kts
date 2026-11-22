@@ -42,15 +42,14 @@ tasks.named("processResources") {
     dependsOn(":${stonecutter.current.project}:stonecutterGenerate")
 }
 
-val backportResources = when {
-    stonecutter.eval(mcVersion, ">=26.4") -> listOf("26.4")
-    stonecutter.eval(mcVersion, ">=26.3") -> listOf("common", "26", "26.3")
-    stonecutter.eval(mcVersion, ">=26.2") -> listOf("common", "26", "pre_26.3", "26.1", "26.2")
-    stonecutter.eval(mcVersion, ">=26") -> listOf("common", "26", "pre_26.3", "26.1")
-    else -> listOf("common", "pre_26.3", "1.21.1")
+val versionedResources = when {
+    stonecutter.eval(mcVersion, "=26.3") -> listOf("26.3")
+    stonecutter.eval(mcVersion, "=26.2") -> listOf("26.2")
+    stonecutter.eval(mcVersion, "=26.1") -> listOf("26.1")
+    else -> listOf("1.21.1")
 }
 sourceSets.main {
-    backportResources.forEach { resources.srcDir(rootProject.file("src/main/backport/$it")) }
+    versionedResources.forEach { resources.srcDir(rootProject.file("src/main/versioned/$it")) }
     resources.srcDir(rootProject.file("src/main/datagen/${minecraft}"))
 }
 
@@ -251,7 +250,7 @@ if (fabric) {
         configureDataGeneration() {
             outputDirectory = file("$rootDir/src/main/datagen/$minecraft")
             client = true
-            modId = "embers_and_icicles"
+            modId = "wilderflowers"
         }
     }
 }
