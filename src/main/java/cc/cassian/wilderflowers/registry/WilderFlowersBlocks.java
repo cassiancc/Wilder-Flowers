@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+//? if >=26.3
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.jspecify.annotations.Nullable;
 
@@ -62,9 +63,10 @@ public class WilderFlowersBlocks {
         Block flowerBedBlockSupplier;
         if (flowerbed == null) {
             flowerBedBlockSupplier = WilderFlowers.REGISTRY.registerBlock(id, WildflowerBlock::new, flowerBedProperties(replaceable));
-            WilderFlowers.REGISTRY.registerItem(id, (p) -> new WildflowerItem(flowerBedBlockSupplier, flowerPetalsBlockSupplier, p), new Item.Properties()
-                    //? if >1.21.2
-                    .useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+            WilderFlowers.REGISTRY.registerItem(id, (p) -> new WildflowerItem(flowerBedBlockSupplier, flowerPetalsBlockSupplier, p), new Item.Properties().useBlockDescriptionPrefix()
+                    //? if >=26.3
+                    .compostable(ContextIntProviders.COMPOSTABLE_LOW)
+            );
         } else {
             flowerBedBlockSupplier =  flowerbed;
         }

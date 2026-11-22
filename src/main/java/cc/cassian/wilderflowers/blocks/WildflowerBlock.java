@@ -8,7 +8,10 @@ public class WildflowerBlock
     *///?}
 
     public WildflowerBlock(Properties properties) {
-        super(properties, 3);
+        super(properties
+                //? if >=26.3
+                , 3
+        );
     }
 
 }

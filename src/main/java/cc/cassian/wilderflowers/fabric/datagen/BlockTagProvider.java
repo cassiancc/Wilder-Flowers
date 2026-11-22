@@ -19,6 +19,7 @@ public class BlockTagProvider extends MultiversionedBlockTagsProvider {
 
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
+		//? if >=26.3
 		tagBuilder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(WilderFlowersBlocks.CLOVERS.flowerBed()).addOptionalTag(WilderFlowersBlockTags.WILDFLOWERS).addOptionalTag(WilderFlowersBlockTags.FLOWER_PETALS);
 	}
 }
