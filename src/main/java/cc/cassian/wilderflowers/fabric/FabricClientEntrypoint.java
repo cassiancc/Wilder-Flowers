@@ -33,8 +33,7 @@ public class FabricClientEntrypoint implements ClientModInitializer {
     public void onInitializeClient() {
         WilderFlowers.LOG.info("Initializing {} Client", WilderFlowers.MOD_NAME);
 
-        //? if <1.21.9
-        //ClientTickEvents.END_CLIENT_TICK.register((FlowerGarlandEvent::tick));
+        ClientTickEvents.END_CLIENT_TICK.register((FlowerGarlandEvent::tick));
         registerParticleTypes(ParticleProviderRegistry.getInstance());
         BlockColorRegistry.register(List.of(state -> -1, state -> -1, WilderFlowersClient.getColor()),
                 WilderFlowersBlocks.MOODY_WILDFLOWERS.flowerBed(),

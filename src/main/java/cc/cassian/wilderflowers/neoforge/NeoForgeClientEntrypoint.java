@@ -46,8 +46,7 @@ public class NeoForgeClientEntrypoint {
 
     @SubscribeEvent
     public static void clickTick(ClientTickEvent.Post event) {
-        //? if <1.21.2
-        //FlowerGarlandEvent.tick(Minecraft.getInstance());
+        FlowerGarlandEvent.tick(Minecraft.getInstance());
     }
 }
 

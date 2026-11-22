@@ -275,11 +275,7 @@ publishMods {
     file = loomx.modJar.map { it.archiveFile.get() }
 
     // one of BETA, ALPHA, STABLE
-    type = if (edgeRelease) {
-        BETA
-    } else {
-        STABLE
-    }
+    type = STABLE
     displayName = "${property("mod.name")} ${property("mod.version")} for ${stonecutter.current.version}"
     version = "${property("mod.version")}+${property("deps.minecraft")}-${loader}"
     changelog = provider { rootProject.file("CHANGELOG-LATEST.md").readText() }
