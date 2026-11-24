@@ -37,6 +37,7 @@ public class FlowerPetalsBlock extends WildflowerBlock {
 
 	@Override
 	protected boolean mayPlaceOn(final BlockState state, final BlockGetter level, final BlockPos pos) {
+		if (super.mayPlaceOn(state, level, pos)) {return true;}
 		FluidState fluidState = level.getFluidState(pos);
 		FluidState fluidAbove = level.getFluidState(pos.above());
 		return (fluidState.is(FluidTags.SUPPORTS_LILY_PAD) || state.is(BlockTags.SUPPORTS_LILY_PAD)) && fluidAbove.is(Fluids.EMPTY);

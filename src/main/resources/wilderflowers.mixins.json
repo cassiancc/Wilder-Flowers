@@ -11,6 +11,7 @@
   },
   "mixins": [
     "BlockItemMixin",
-    "ItemMixin"
+    "ItemMixin",
+    "SegmentableBlockMixin"
   ]
 }
