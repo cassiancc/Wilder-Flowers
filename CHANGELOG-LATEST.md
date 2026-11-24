@@ -9,6 +9,7 @@
 - Incorrectly formatted loot tables.
 - Clovers now respect conventional shears tag.
 - 26.3 NeoForge now includes biome modifiers.
+- Tinting issues with vanilla wildflowers.
 
 ### Removed
 - Create integration, as Create is not supported on 26.1+ and 26.3 causes broken recipes to prevent world loading when unauthorized Create ports are used.

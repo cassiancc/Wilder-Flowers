@@ -2,6 +2,7 @@ package cc.cassian.wilderflowers.items;
 
 import cc.cassian.wilderflowers.blocks.FlowerPetalsBlock;
 import cc.cassian.wilderflowers.tags.WilderFlowersBlockTags;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -10,6 +11,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -33,7 +35,8 @@ public class WildflowerItem extends BlockItem {
 
 	/// Whether a segment can be added to an existing wildflower.
 	public static boolean canPlaceWildflower(UseOnContext context) {
-		return context.getLevel().getBlockState(context.getClickedPos()).is(WilderFlowersBlockTags.WILDFLOWERS) || context.getLevel().getBlockState(context.getClickedPos()).is(WilderFlowersBlockTags.FLOWER_PETALS);
+		BlockState state = context.getLevel().getBlockState(context.getClickedPos());
+		return state.is(BlockTags.FLOWERS) || state.is(WilderFlowersBlockTags.WILDFLOWERS) || state.is(WilderFlowersBlockTags.FLOWER_PETALS);
 	}
 
 	@Override

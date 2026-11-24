@@ -59,7 +59,7 @@ public class NeoForgeEntrypoint {
     }
 
     @SubscribeEvent
-    static void register(UseItemOnBlockEvent event) {
+    static void useBlock(UseItemOnBlockEvent event) {
         var result = CommonEvents.placeVanillaWildflower(event.getUseOnContext());
         if (result != null) {
             event.cancelWithResult(result);
