@@ -10,6 +10,7 @@ public class DataGenerator implements DataGeneratorEntrypoint {
 		var pack = fabricDataGenerator.createPack();
 		pack.addProvider(BlockLootProvider::new);
 		pack.addProvider(BlockTagProvider::new);
+		pack.addProvider(ModRecipeProvider::new);
 	}
 }
 //?}

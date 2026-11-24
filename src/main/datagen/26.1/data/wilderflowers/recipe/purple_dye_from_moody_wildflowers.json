@@ -1,13 +1,10 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "group": "purple_dye",
   "ingredients": [
-    ["wilderflowers:moody_wildflowers",
-    "wilderflowers:moody_wildflower_garland"]
+    "wilderflowers:moody_wildflowers"
   ],
   "result": {
-    "count": 1,
     "id": "minecraft:purple_dye"
   }
 }

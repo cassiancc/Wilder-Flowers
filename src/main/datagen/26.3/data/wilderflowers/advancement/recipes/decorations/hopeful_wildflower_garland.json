@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_hopeful_wildflowers": {
+      "conditions": {
+        "items": [
+          {
+            "items": "wilderflowers:hopeful_wildflowers"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "wilderflowers:hopeful_wildflower_garland"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_hopeful_wildflowers"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "wilderflowers:hopeful_wildflower_garland"
+    ]
+  }
+}
