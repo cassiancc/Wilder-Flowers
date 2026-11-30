@@ -24,10 +24,27 @@ import static cc.cassian.wilderflowers.WilderFlowers.MOD_ID;
 
 @EventBusSubscriber(modid = MOD_ID, value= Dist.CLIENT)
 public class NeoForgeClientEntrypoint {
-    @SubscribeEvent
+    //? if >26 {
+    /^@SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.BlockTintSources event){
-        event.register(List.of(state -> -1, state -> -1,WilderFlowersClient.getColor()), WilderFlowersBlocks.MOODY_WILDFLOWERS.flowerBed(), WilderFlowersBlocks.HOPEFUL_WILDFLOWERS.flowerBed(), WilderFlowersBlocks.CLOVERS.flowerBed());
+        event.register(WilderFlowersClient.getColor(), WilderFlowersBlocks.moddedFlowerBedsAndClovers());
     }
+    ^///?} else {
+    @SubscribeEvent
+    public static void registerBlockColors(RegisterColorHandlersEvent.Block event){
+        event.register((WilderFlowersClient::getColor), WilderFlowersBlocks.moddedFlowerBedsAndClovers());
+    }
+
+    @SubscribeEvent
+    public static void onModelBake(ModelEvent.RegisterAdditional event) {
+        // This should probably be extracted into a handler of some kind
+        event.register(WilderFlowersClient.locateModel("block/cheery_wildflowers_potted"));
+        event.register(WilderFlowersClient.locateModel("block/moody_wildflowers_potted"));
+        event.register(WilderFlowersClient.locateModel("block/playful_wildflowers_potted"));
+        event.register(WilderFlowersClient.locateModel("block/hopeful_wildflowers_potted"));
+    }
+
+    //?}
 
     @SubscribeEvent
     public static void registerParticleTypes(RegisterParticleProvidersEvent event) {
@@ -38,11 +55,11 @@ public class NeoForgeClientEntrypoint {
     }
 
     //? if <1.21.2 {
-    /^@SubscribeEvent
+    @SubscribeEvent
     public static void setupClient(FMLClientSetupEvent event) {
         WilderFlowersItemProperties.register();
     }
-    ^///?}
+    //?}
 
     @SubscribeEvent
     public static void clickTick(ClientTickEvent.Post event) {

@@ -15,6 +15,7 @@ authors = "cassiancc, Kobber, ProbablyEkho, DavigJ"
 description = '''
 Adds various wildflowers, clover patches, and flower garlands. Revel in nature's boutique!
 '''
+rrv_client="cc.cassian.wilderflowers.compat.RRVCompat"
 
 [[dependencies.wilderflowers]]
 modId = "neoforge"

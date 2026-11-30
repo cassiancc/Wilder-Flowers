@@ -190,15 +190,14 @@ dependencies {
     if (fabric) {
         modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
         modImplementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
+        implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
     } else {
         forgeUserdev("net.neoforged:neoforge:${property("deps.neoforge")}:userdev")
         neoForgeInterfaceInjections("cc.cassian.asphodel:asphodel-api-${loader}:${property("deps.asphodel_api")}+$asphodelApiMcVersion"){
             exclude("net.fabricmc")
         }
+        compileOnly("folk.sisby:kaleido-config:${property("deps.kaleido")}")
     }
-
-    // Configs
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
 
     if (hasProperty("deps.modmenu")) {
         modLocalRuntime("com.terraformersmc:modmenu:${property("deps.modmenu")}") {
@@ -207,17 +206,17 @@ dependencies {
     }
 
     if (hasProperty("deps.rrv")) {
-        localRuntime("cc.cassian.rrv:reliable-recipe-viewer-${loader}:${property("deps.rrv")}") {
+        implementation("cc.cassian.rrv:reliable-recipe-viewer-${loader}:${property("deps.rrv")}") {
             isTransitive = false
         }
     }
 
     if (hasProperty("deps.emi")) {
-        modLocalRuntime("dev.emi:emi-fabric:${property("deps.emi")}")
+        modLocalRuntime("dev.emi:emi-${loader}:${property("deps.emi")}")
     }
 
-    modImplementation("cc.cassian.asphodel:asphodel-api-${loader}:${property("deps.asphodel_api")}+$asphodelApiMcVersion"){
-        exclude("net.fabricmc")
+    modImplementation("cc.cassian.asphodel:asphodel-api-${loader}:${property("deps.asphodel_api")}+$asphodelApiMcVersion") {
+        isTransitive = false;
     }
 
     // Mixin Constraints - embedded
@@ -292,6 +291,10 @@ publishMods {
         if (hasProperty("deps.rrv")){
             optional("rrv")
         }
+        if (stonecutter.eval(stonecutter.current.version, "<26")) {
+            requires("modefite-item-definition-backport")
+        }
+        optional("tiny-flowers")
         environment = CLIENT_AND_SERVER
         additionalFile(loomx.modSourcesJar) {
             type.set(SOURCES_JAR)
@@ -310,6 +313,9 @@ publishMods {
         requires("asphodel-api")
         if (hasProperty("deps.rrv")){
             optional("rrv")
+        }
+        if (stonecutter.eval(stonecutter.current.version, "<26")) {
+            requires("modefite-item-definition-backport")
         }
         client=true
         server=true

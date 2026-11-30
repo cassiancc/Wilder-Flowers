@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_moody_wildflowers": {
+      "conditions": {
+        "items": [
+          {
+            "items": "wilderflowers:moody_wildflowers"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "wilderflowers:purple_dye_from_moody_wildflowers"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_moody_wildflowers"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "wilderflowers:purple_dye_from_moody_wildflowers"
+    ]
+  }
+}

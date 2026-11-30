@@ -27,6 +27,9 @@
     ],
     "fabric-datagen": [
       "cc.cassian.wilderflowers.fabric.datagen.DataGenerator"
+    ],
+    "rrv_client": [
+      "cc.cassian.wilderflowers.compat.RRVCompat"
     ]
   },
   "mixins": [
@@ -36,5 +39,10 @@
     "fabric-api": "*",
     "minecraft": "${minecraft}",
     "asphodel_api": ">=1.3.1"
+  },
+  "suggests": {
+    "rrv": "*",
+    "tiny_flowers": "*",
+    "modefite": "*"
   }
 }

@@ -5,6 +5,10 @@ import cc.cassian.wilderflowers.tags.WilderFlowersBlockTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+//? if <26 {
+/*import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.InteractionResultHolder;
+*///?}
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.UseOnContext;
@@ -36,16 +40,26 @@ public class WildflowerItem extends BlockItem {
 	/// Whether a segment can be added to an existing wildflower.
 	public static boolean canPlaceWildflower(UseOnContext context) {
 		BlockState state = context.getLevel().getBlockState(context.getClickedPos());
+		return canPlaceWildflower(state);
+	}
+
+	public static boolean canPlaceWildflower(BlockState state) {
 		return state.is(BlockTags.FLOWERS) || state.is(WilderFlowersBlockTags.WILDFLOWERS) || state.is(WilderFlowersBlockTags.FLOWER_PETALS);
 	}
 
 	@Override
+	//~ if >26 'InteractionResultHolder<ItemStack> '->'InteractionResult '
 	public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
 		if (getPetals() == null) {
 			return super.use(level, player, hand);
 		} else {
 			BlockHitResult blockAboveResult = getBlockHitResult(level, player);
-			return super.useOn(new UseOnContext(player, hand, blockAboveResult));
+			UseOnContext context = new UseOnContext(player, hand, blockAboveResult);
+			//? if >26 {
+			return super.useOn(context);
+			//?} else {
+			/*return new InteractionResultHolder<>(super.useOn(context), player.getItemInHand(hand));
+			*///?}
 		}
 	}
 

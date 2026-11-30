@@ -4,7 +4,7 @@ public class WildflowerBlock
     //? if >1.21.2 {
     extends net.minecraft.world.level.block.FlowerBedBlock {
     //?} else {
-    /*extends PinkPetalsBlock {
+    /*extends net.minecraft.world.level.block.PinkPetalsBlock {
     *///?}
 
     public WildflowerBlock(Properties properties) {

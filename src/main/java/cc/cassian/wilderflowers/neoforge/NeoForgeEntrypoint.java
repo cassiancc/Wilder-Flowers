@@ -11,6 +11,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.world.InteractionResult;
+//? if <26
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -28,7 +31,6 @@ import net.neoforged.neoforge.event.entity.player.UseItemOnBlockEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 import static cc.cassian.wilderflowers.WilderFlowers.MOD_ID;
-import static cc.cassian.wilderflowers.tags.WilderFlowersEntityTypeTags.GARLAND_WEARERS;
 import static cc.cassian.wilderflowers.tags.WilderFlowersItemTags.FLOWER_GARLANDS;
 
 @Mod(MOD_ID)
@@ -37,15 +39,6 @@ public class NeoForgeEntrypoint {
 
     public NeoForgeEntrypoint() {
         WilderFlowers.init();
-    }
-
-    @SubscribeEvent
-    static void buildCreativeModeTabs(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey().equals(CreativeModeTabs.NATURAL_BLOCKS)) {
-            WilderFlowersBlocks.getWildflowerItems().forEach((wildflowerSupplier -> {
-                event.insertAfter(Items.WILDFLOWERS.getDefaultInstance(), wildflowerSupplier.getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            }));
-        }
     }
 
     @SubscribeEvent
@@ -62,7 +55,16 @@ public class NeoForgeEntrypoint {
     static void useBlock(UseItemOnBlockEvent event) {
         var result = CommonEvents.placeVanillaWildflower(event.getUseOnContext());
         if (result != null) {
-            event.cancelWithResult(result);
+            //? if >26 {
+            /^event.cancelWithResult(result);
+            ^///?} else {
+            if (result == InteractionResult.SUCCESS) {
+                event.cancelWithResult(ItemInteractionResult.SUCCESS);
+            }
+            if (result == InteractionResult.PASS) {
+                event.cancelWithResult(ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION);
+            }
+            //?}
         }
     }
 
@@ -82,7 +84,7 @@ public class NeoForgeEntrypoint {
         if (living.level().isClientSide()) return;
         if (!(living instanceof Mob mob)) return;
 
-        if (!mob.is(GARLAND_WEARERS) || !mob.getItemBySlot(EquipmentSlot.HEAD).is(FLOWER_GARLANDS)) return;
+        if (!CommonEvents.isGarlandWearer(mob) || !mob.getItemBySlot(EquipmentSlot.HEAD).is(FLOWER_GARLANDS)) return;
 
         if (WilderFlowers.CONFIG.garlandWearersPassive) {
             event.setNewAboutToBeSetTarget(null);

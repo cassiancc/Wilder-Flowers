@@ -10,8 +10,8 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
-import net.fabricmc.fabric.api.event.player.BlockEvents;
-import net.fabricmc.fabric.api.event.player.ItemEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -26,8 +26,16 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import static cc.cassian.wilderflowers.WilderFlowers.MOD_ID;
+
+//? if >26 {
+import net.fabricmc.fabric.api.event.player.BlockEvents;
+import net.fabricmc.fabric.api.event.player.ItemEvents;
 import static net.fabricmc.fabric.api.resource.v1.pack.PackActivationType.DEFAULT_ENABLED;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+//?} else {
+/*import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import static net.fabricmc.fabric.api.resource.ResourcePackActivationType.DEFAULT_ENABLED;
+*///?}
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
@@ -38,13 +46,11 @@ public class FabricEntrypoint implements ModInitializer {
         WilderFlowers.init();
         WilderFlowersBlocks.touch();
         WilderFlowersParticleTypes.touch();
-        net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent
-        (CreativeModeTabs.NATURAL_BLOCKS).register((event -> {
-            WilderFlowersBlocks.getWildflowerItems().forEach((wildflowerSupplier -> {
-                event.insertAfter(Items.WILDFLOWERS.getDefaultInstance(), wildflowerSupplier);
-            }));
-        }));
+        //? if >26 {
         ResourceLoader.registerBuiltinPack
+                //?} else {
+                /*ResourceManagerHelper.registerBuiltinResourcePack
+                 *///?}
         (
                 WilderFlowers.id("wildflowers"),
                 FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow(),
@@ -74,7 +80,9 @@ public class FabricEntrypoint implements ModInitializer {
         ServerEntityEvents.ENTITY_LOAD.register((entity, serverLevel) -> {
             CommonEvents.onEntityJoinWorld(entity);
         });
+        //? if >26 {
         ItemEvents.USE_ON.register(CommonEvents::placeVanillaWildflower);
+        //?}
     }
 
     static void addFeature(TagKey<Biome> biomeTagKey, ResourceKey<PlacedFeature> placedFeatureResourceKey) {

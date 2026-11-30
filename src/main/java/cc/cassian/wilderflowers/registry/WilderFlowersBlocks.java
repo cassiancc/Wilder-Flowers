@@ -1,9 +1,12 @@
 package cc.cassian.wilderflowers.registry;
 
+import cc.cassian.asphodel.references.Identifiable;
+import cc.cassian.asphodel.util.RegistryUtils;
 import cc.cassian.wilderflowers.WilderFlowers;
 import cc.cassian.wilderflowers.blocks.FlowerPetalsBlock;
 import cc.cassian.wilderflowers.blocks.WildflowerBlock;
 import cc.cassian.wilderflowers.blocks.FlowerGarlandBlock;
+import cc.cassian.wilderflowers.items.FlowerGarlandItem;
 import cc.cassian.wilderflowers.items.WildflowerItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -49,7 +52,7 @@ public class WilderFlowersBlocks {
             var petalId = id.replace("flowers", "flower_petals");
             Supplier<Item> itemSupplier;
             if (flowerbed == null) {
-                itemSupplier = ()->BuiltInRegistries.ITEM.getValue(WilderFlowers.id(id));
+                itemSupplier = ()-> RegistryUtils.getValue(BuiltInRegistries.ITEM, WilderFlowers.id(id));
             } else {
                 itemSupplier = flowerbed::asItem;
             }
@@ -78,10 +81,7 @@ public class WilderFlowersBlocks {
         if (flower) {
             var garlandId = id.replace("flowers", "flower_garland");
             flowerGarlandBlockSupplier = WilderFlowers.REGISTRY.registerBlock(garlandId, FlowerGarlandBlock::new, flowerBedProperties(replaceable));
-            WilderFlowers.REGISTRY.registerItem(garlandId, (p) -> new BlockItem(flowerGarlandBlockSupplier, p), new Item.Properties()
-                    //? if >1.21.2
-                    .useBlockDescriptionPrefix().equippableUnswappable(EquipmentSlot.HEAD)
-            );
+            WilderFlowers.REGISTRY.registerItem(garlandId, (p) -> new FlowerGarlandItem(flowerGarlandBlockSupplier, p), new Item.Properties());
         } else {
             flowerGarlandBlockSupplier = null;
         }
@@ -128,8 +128,10 @@ public class WilderFlowersBlocks {
     public static @Nullable Block getPetals(Item item) {
         if (item.equals(Items.PINK_PETALS))
             return PLAYFUL_WILDFLOWERS.petals().orElseThrow();
+        //? if >26 {
         else if (item.equals(Items.WILDFLOWERS))
             return CHEERY_WILDFLOWERS.petals().orElseThrow();
+        //?}
         else if (item instanceof WildflowerItem wildflowerItem) {
             return wildflowerItem.getPetals();
         }
@@ -138,5 +140,26 @@ public class WilderFlowersBlocks {
 
     public static @Nullable Block getPetals(Block block) {
         return getPetals(block.asItem());
+    }
+
+	public static Block[] moddedFlowerBedsAndClovers() {
+		return new Block[]{
+                WilderFlowersBlocks.MOODY_WILDFLOWERS.flowerBed(),
+				WilderFlowersBlocks.HOPEFUL_WILDFLOWERS.flowerBed(),
+				WilderFlowersBlocks.CLOVERS.flowerBed(),
+                //? if <26
+                //WilderFlowersBlocks.CHEERY_WILDFLOWERS.flowerBed()
+        };
+	}
+
+    public static Block[] cutout() {
+        var list = new ArrayList<Block>(WilderFlowersBlocks.WILDFLOWERS.size()*4);
+        WilderFlowersBlocks.WILDFLOWERS.forEach((wildflowerSupplier -> {
+            list.add(wildflowerSupplier.flowerBed());
+            wildflowerSupplier.petals().ifPresent(list::add);
+            list.add(wildflowerSupplier.pottedBlock());
+            wildflowerSupplier.garland().ifPresent(list::add);
+        }));
+        return list.toArray(new Block[0]);
     }
 }
