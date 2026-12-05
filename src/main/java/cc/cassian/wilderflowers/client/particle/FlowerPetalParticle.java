@@ -45,8 +45,8 @@ public class FlowerPetalParticle extends SingleQuadParticle {
 
         if (!this.removed) {
             // Add slight movement wandering
-            this.xd = Mth.clamp(this.xd + this.random.nextFloat() / 1000.0F * (this.random.nextBoolean() ? 1 : -1), -0.05F, 0.05F);
-            this.zd = Mth.clamp(this.zd + this.random.nextFloat() / 1000.0F * (this.random.nextBoolean() ? 1 : -1), -0.05F, 0.05F);
+            this.xd = Math.clamp(this.xd + this.random.nextFloat() / 1000.0F * (this.random.nextBoolean() ? 1 : -1), -0.05F, 0.05F);
+            this.zd = Math.clamp(this.zd + this.random.nextFloat() / 1000.0F * (this.random.nextBoolean() ? 1 : -1), -0.05F, 0.05F);
             
             float aliveTicks = (float)(300 - this.lifetime);
             float relativeAge = Math.min(aliveTicks / 300.0F, 1.0F);

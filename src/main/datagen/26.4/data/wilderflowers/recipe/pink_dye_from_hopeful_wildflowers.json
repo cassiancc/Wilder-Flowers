@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "wilderflowers:hopeful_wildflowers"
+  ],
+  "result": {
+    "id": "minecraft:pink_dye"
+  }
+}

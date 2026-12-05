@@ -19,7 +19,9 @@ tasks.named<ProcessResources>("processResources") {
 
     val props = HashMap<String, String>().apply {
         this["mod_version"] = prop("mod.version") + "+" + prop("deps.minecraft")
-        this["minecraft"] = prop("deps.minecraft")
+        this["minecraft"] = if (fabric)
+                prop("mod.mc_dep_fabric")
+            else prop("mod.mc_dep_forgelike")
         this["mod_name"] = prop("mod.name")
         this["mod_description"] = prop("mod.description")
         this["mod_license"] = prop("mod.license")
@@ -42,14 +44,8 @@ tasks.named("processResources") {
     dependsOn(":${stonecutter.current.project}:stonecutterGenerate")
 }
 
-val versionedResources = when {
-    stonecutter.eval(mcVersion, "=26.3") -> listOf("26.3")
-    stonecutter.eval(mcVersion, "=26.2") -> listOf("26.2")
-    stonecutter.eval(mcVersion, "=26.1") -> listOf("26.1")
-    else -> listOf("1.21.1")
-}
 sourceSets.main {
-    versionedResources.forEach { resources.srcDir(rootProject.file("src/main/versioned/$it")) }
+    resources.srcDir(rootProject.file("src/main/versioned/${minecraft}"))
     resources.srcDir(rootProject.file("src/main/datagen/${minecraft}"))
 }
 

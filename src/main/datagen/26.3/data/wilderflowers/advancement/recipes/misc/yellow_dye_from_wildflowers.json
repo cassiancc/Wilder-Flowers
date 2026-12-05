@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "wilderflowers:yellow_dye_from_cheery_wildflowers"
+        "recipes": "wilderflowers:yellow_dye_from_wildflowers"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "wilderflowers:yellow_dye_from_cheery_wildflowers"
+      "wilderflowers:yellow_dye_from_wildflowers"
     ]
   }
 }

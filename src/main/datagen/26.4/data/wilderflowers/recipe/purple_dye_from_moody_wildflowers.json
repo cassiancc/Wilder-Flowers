@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "wilderflowers:moody_wildflowers"
+  ],
+  "result": {
+    "id": "minecraft:purple_dye"
+  }
+}

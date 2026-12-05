@@ -16,7 +16,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
-import net.minecraft.world.level.block.SoundType;
+//? if >=26.4 {
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 //? if >=26.3
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -100,8 +104,10 @@ public class WilderFlowersBlocks {
     }
 
     private static BlockBehaviour.Properties flowerBedProperties(boolean replaceable) {
+        //~ if >26.3 'SoundType'-> 'BlockSoundSets'
+        var properties = BlockBehaviour.Properties.of().sound(BlockSoundSets.PINK_PETALS)
         //~ if >1.21.9 'noCollission'-> 'noCollision' {
-        var properties = BlockBehaviour.Properties.of().sound(SoundType.PINK_PETALS).noCollision();
+                .noCollision();
         //~}
         if (replaceable) {
             properties = properties.replaceable();
